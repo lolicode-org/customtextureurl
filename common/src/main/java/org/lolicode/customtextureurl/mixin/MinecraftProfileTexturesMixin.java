@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MinecraftProfileTexturesMixin {
     @Inject(method = "signatureState", at = @At("HEAD"), cancellable = true)
     private void modifySignatureState(CallbackInfoReturnable<SignatureState> cir) {
-        if (CustomTextureURL.CONFIG.skipSignatureCheck()) {
+        if (CustomTextureURL.CONFIG != null && CustomTextureURL.CONFIG.skipSignatureCheck()) {
             cir.setReturnValue(SignatureState.SIGNED);
         }
     }

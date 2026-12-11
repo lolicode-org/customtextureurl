@@ -46,6 +46,10 @@ processResources {
     }
 }
 
+jar {
+    archiveClassifier = 'dev'
+}
+
 shadowJar {
     configurations = [project.configurations.shadowBundle]
     archiveClassifier = ''
